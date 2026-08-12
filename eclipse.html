@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050505">
+<title>Eclipse Total 2026</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; background:#050505; color:#f5f5f5;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    display:flex; justify-content:center;
+  }
+  main { width:min(720px,100%); padding:18px 16px 28px; text-align:center; }
+  h1 { margin:8px 0 2px; font-size:1.45rem; }
+  .sub { color:#aaa; font-size:.92rem; margin-bottom:18px; }
+  .card {
+    background:#151515; border:1px solid #303030; border-radius:18px;
+    padding:18px; margin:12px 0; text-align:left;
+  }
+  .card > h2 { margin:0 0 4px; font-size:.95rem; color:#eee; text-align:left; }
+  .card > p.hint { margin:0 0 12px; color:#888; font-size:.8rem; text-align:left; }
+  #status { font-size:1.2rem; min-height:1.7em; text-align:center; }
+  #count {
+    font-variant-numeric:tabular-nums; font-size:clamp(3.8rem,17vw,8rem);
+    font-weight:700; line-height:1; letter-spacing:-.04em; margin:12px 0;
+    text-align:center;
+  }
+  #event { color:#aaa; min-height:1.4em; text-align:center; }
+  .btnrow { text-align:center; }
+  button {
+    border:0; border-radius:14px; padding:14px 18px; margin:6px;
+    font-size:1rem; font-weight:700; background:#ddd; color:#111;
+  }
+  button.primary { background:#00bfa5; color:#00110e; }
+  button.warn { background:#e53935; color:white; }
+  button.ghost { background:#202020; color:#7fe7d2; border:1px solid #333; font-weight:600; }
+  button:disabled { opacity:.45; }
+  input:disabled { opacity:.45; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .row { background:#202020; padding:10px 12px; border-radius:10px; }
+  .row b { display:block; font-size:1.05rem; font-variant-numeric:tabular-nums; }
+  .row span { color:#aaa; font-size:.82rem; }
+  label { display:block; text-align:left; color:#aaa; font-size:.85rem; margin:10px 0 5px; }
+  input {
+    width:100%; padding:12px; border-radius:10px; border:1px solid #444;
+    background:#101010; color:#fff; font-size:1rem;
+  }
+  .small { color:#888; font-size:.78rem; line-height:1.4; margin:6px 0 0; }
+  .linkrow { margin-top:10px; }
+  .linkrow a {
+    display:inline-block; margin:4px 8px 4px 0; padding:10px 14px;
+    border-radius:12px; background:#202020; color:#7fe7d2; text-decoration:none;
+    font-size:.85rem; font-weight:600; border:1px solid #333;
+  }
+  .status-line { font-size:.85rem; margin-top:8px; min-height:1.2em; }
+  .warn-box {
+    background:#2a1a12; border:1px solid #5a3a20; color:#f0c896;
+    border-radius:12px; padding:10px 12px; font-size:.82rem; line-height:1.45; margin-top:10px;
+  }
+  #flash {
+    position:fixed; inset:0; background:#fff; opacity:0; pointer-events:none;
+    transition:opacity .05s;
+  }
+  body.total #flash { opacity:.18; }
+</style>
+</head>
+<body>
+<div id="flash"></div>
+<main>
+  <h1>🌑 Eclipse total — 12 agosto 2026</h1>
+  <div class="sub" id="headerSub">Cantalojas · 41°13′55″ N, 03°14′51″ O · hora local</div>
+
+  <div class="card">
+    <div id="status">Pulsa INICIAR para activar el audio</div>
+    <div id="count">--:--</div>
+    <div id="event">Inicio de totalidad: 20:30:05</div>
+    <div class="btnrow">
+      <button id="start" class="primary">▶ INICIAR</button>
+      <button id="stop" class="warn" disabled>■ DETENER</button>
+      <button id="test">🔊 PRUEBA 10 s</button>
+      <button id="wake">☀️ PANTALLA ACTIVA</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📍 Ubicación</h2>
+    <p class="hint">La duración exacta de la totalidad depende de tu punto concreto (varía de ~1m36s a 1m50s en la línea central, y baja hacia los bordes de la franja). Ajusta abajo tus coordenadas y comprueba los horarios exactos con el mapa interactivo.</p>
+
+    <label for="placeName">Nombre del lugar (opcional)</label>
+    <input id="placeName" type="text" value="Cantalojas">
+
+    <div class="grid">
+      <div>
+        <label for="lat">Latitud</label>
+        <input id="lat" type="number" step="0.0001" value="41.2319">
+      </div>
+      <div>
+        <label for="lng">Longitud</label>
+        <input id="lng" type="number" step="0.0001" value="-3.2475">
+      </div>
+    </div>
+
+    <div class="btnrow" style="text-align:left; margin-top:10px;">
+      <button id="geoBtn" class="ghost">📍 Usar ubicación del dispositivo</button>
+    </div>
+    <div id="geoStatus" class="status-line"></div>
+
+    <div class="linkrow">
+      <a id="mapJubier" href="#" target="_blank" rel="noopener">🗺️ Horarios exactos (mapa interactivo)</a>
+      <a href="https://astronomia.ign.es/eclipses-de-sol-y-luna/eclipse-total-sol-de-12-de-agosto-2026" target="_blank" rel="noopener">🏛️ Detalle por poblaciones (IGN-OAN)</a>
+    </div>
+
+    <div class="warn-box">
+      ⚠️ Verifica siempre tus horarios reales antes de fiarte de este contador. Fuera de la franja de totalidad (de Galicia a Baleares) el eclipse solo es parcial: en ese caso NUNCA te quites las gafas certificadas ISO 12312-2, ni siquiera un momento.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>⏱️ Hitos calculados</h2>
+    <div class="grid">
+      <div class="row"><b id="g60">20:29:05</b><span>−60 s</span></div>
+      <div class="row"><b id="g30">20:29:35</b><span>−30 s</span></div>
+      <div class="row"><b id="g10">20:29:55</b><span>−10 s</span></div>
+      <div class="row"><b id="gtot">20:30:05</b><span>🌑 TOTALIDAD</span></div>
+      <div class="row"><b id="gmax">20:30:53</b><span>⭐ MÁXIMO</span></div>
+      <div class="row"><b id="gfin">20:31:42</b><span>☀️ FIN</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>⚙️ Ajustes de hora</h2>
+    <label for="target">Hora de inicio de totalidad (hora local del teléfono)</label>
+    <input id="target" type="datetime-local" value="2026-08-12T20:30:05">
+
+    <label for="duration">Duración de la totalidad (segundos)</label>
+    <input id="duration" type="number" min="5" max="180" step="1" value="97">
+    <p class="small" id="durationPreview"></p>
+
+    <p class="small">
+      El reloj usa el tiempo del dispositivo y calcula cada señal contra el instante objetivo,
+      evitando la deriva acumulativa típica de un setInterval(1000).
+    </p>
+    <p class="small">
+      Sonido: un bip corto por segundo durante la cuenta atrás y durante la totalidad.
+      Mensajes hablados solo en los hitos principales.
+    </p>
+
+    <label for="notifyBtn" style="margin-top:14px;">Avisos del navegador</label>
+    <div class="btnrow" style="text-align:left;">
+      <button id="notifyBtn" class="ghost">🔔 Activar avisos</button>
+    </div>
+    <div id="notifyStatus" class="status-line"></div>
+    <p class="small">
+      Los avisos son un refuerzo del sonido, no un sustituto: en móvil, la pestaña en segundo plano
+      puede ralentizar el contador. Deja la pantalla encendida y Chrome en primer plano el día del eclipse.
+    </p>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  let running = false, timer = null, audio = null, wakeLock = null;
+  let lastSecond = null, totalStart = null, activeDurationMs = 97000;
+
+  // ---------- helpers ----------
+  function targetMs() {
+    return new Date($('target').value).getTime();
+  }
+
+  function getDurationSeconds() {
+    const v = parseInt($('duration').value, 10);
+    if (isNaN(v) || v <= 0) return 97;
+    return v;
+  }
+
+  function fmt(ms) {
+    ms = Math.max(0, ms);
+    const s = Math.floor(ms / 1000);
+    return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+  }
+
+  function hhmmss(date) {
+    return String(date.getHours()).padStart(2,'0') + ':' +
+           String(date.getMinutes()).padStart(2,'0') + ':' +
+           String(date.getSeconds()).padStart(2,'0');
+  }
+
+  function toDMS(decDeg, isLat) {
+    if (isNaN(decDeg)) return '—';
+    const hemi = isLat ? (decDeg >= 0 ? 'N' : 'S') : (decDeg >= 0 ? 'E' : 'O');
+    const abs = Math.abs(decDeg);
+    const d = Math.floor(abs);
+    const mFloat = (abs - d) * 60;
+    const m = Math.floor(mFloat);
+    const s = Math.round((mFloat - m) * 60);
+    return `${d}°${String(m).padStart(2,'0')}′${String(s).padStart(2,'0')}″ ${hemi}`;
+  }
+
+  // ---------- location card ----------
+  function updateHeaderAndLinks() {
+    const name = $('placeName').value.trim() || 'Ubicación';
+    const lat = parseFloat($('lat').value);
+    const lng = parseFloat($('lng').value);
+
+    $('headerSub').textContent = isNaN(lat) || isNaN(lng)
+      ? `${name} · hora local`
+      : `${name} · ${toDMS(lat,true)}, ${toDMS(lng,false)} · hora local`;
+
+    if (!isNaN(lat) && !isNaN(lng)) {
+      $('mapJubier').href =
+        `http://xjubier.free.fr/en/site_pages/solar_eclipses/TSE_2026_GoogleMapFull.html?Lat=${lat.toFixed(4)}&Lng=${lng.toFixed(4)}&Elv=500&Zoom=10&LC=1`;
+    }
+  }
+
+  $('placeName').addEventListener('input', updateHeaderAndLinks);
+  $('lat').addEventListener('input', updateHeaderAndLinks);
+  $('lng').addEventListener('input', updateHeaderAndLinks);
+
+  $('geoBtn').onclick = () => {
+    if (!('geolocation' in navigator)) {
+      $('geoStatus').textContent = 'Este navegador no permite geolocalización.';
+      $('geoStatus').style.color = '#e57373';
+      return;
+    }
+    $('geoStatus').textContent = 'Buscando ubicación…';
+    $('geoStatus').style.color = '#888';
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        $('lat').value = pos.coords.latitude.toFixed(4);
+        $('lng').value = pos.coords.longitude.toFixed(4);
+        updateHeaderAndLinks();
+        $('geoStatus').textContent = `✅ Ubicación detectada (±${Math.round(pos.coords.accuracy)} m). Ahora comprueba tus horarios exactos en el mapa interactivo.`;
+        $('geoStatus').style.color = '#5fd6b5';
+      },
+      err => {
+        $('geoStatus').textContent = '🚫 No se pudo obtener la ubicación: ' + err.message;
+        $('geoStatus').style.color = '#e57373';
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
+  };
+
+  // ---------- milestones grid ----------
+  function renderGrid() {
+    const t = targetMs();
+    if (isNaN(t)) return;
+    const durMs = getDurationSeconds() * 1000;
+    $('g60').textContent  = hhmmss(new Date(t - 60000));
+    $('g30').textContent  = hhmmss(new Date(t - 30000));
+    $('g10').textContent  = hhmmss(new Date(t - 10000));
+    $('gtot').textContent = hhmmss(new Date(t));
+    $('gmax').textContent = hhmmss(new Date(t + Math.round(durMs/2)));
+    $('gfin').textContent = hhmmss(new Date(t + durMs));
+    $('event').textContent = `Inicio de totalidad: ${hhmmss(new Date(t))}`;
+    $('durationPreview').textContent =
+      `→ Máximo ≈ ${hhmmss(new Date(t + Math.round(durMs/2)))} · Fin ≈ ${hhmmss(new Date(t + durMs))}`;
+  }
+
+  $('target').addEventListener('input', renderGrid);
+  $('duration').addEventListener('input', renderGrid);
+
+  // ---------- audio ----------
+  function initAudio() {
+    if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state === 'suspended') audio.resume();
+  }
+
+  function beep(freq=880, duration=.045, gain=.055) {
+    if (!audio) return;
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.type = 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0, audio.currentTime);
+    g.gain.linearRampToValueAtTime(gain, audio.currentTime + .005);
+    g.gain.exponentialRampToValueAtTime(.0001, audio.currentTime + duration);
+    o.connect(g).connect(audio.destination);
+    o.start(); o.stop(audio.currentTime + duration + .01);
+  }
+
+  function speak(text) {
+    if ('speechSynthesis' in window) {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'es-ES'; u.rate = .9; u.pitch = 1;
+      speechSynthesis.speak(u);
+    }
+  }
+
+  // ---------- browser notifications ----------
+  function notify(title, body) {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    try { new Notification(title, { body }); } catch(e) {}
+  }
+
+  $('notifyBtn').onclick = async () => {
+    if (!('Notification' in window)) {
+      $('notifyStatus').textContent = 'Este navegador no soporta avisos.';
+      $('notifyStatus').style.color = '#e57373';
+      return;
+    }
+    const perm = await Notification.requestPermission();
+    if (perm === 'granted') {
+      $('notifyStatus').textContent = '✅ Avisos activados';
+      $('notifyStatus').style.color = '#5fd6b5';
+      notify('🌑 Avisos listos', 'Te avisaremos en los momentos clave del eclipse.');
+    } else if (perm === 'denied') {
+      $('notifyStatus').textContent = '🚫 Bloqueados. Actívalos en los ajustes del navegador/sitio.';
+      $('notifyStatus').style.color = '#e57373';
+    } else {
+      $('notifyStatus').textContent = 'Sin confirmar.';
+      $('notifyStatus').style.color = '#888';
+    }
+  };
+
+  // ---------- wake lock ----------
+  async function keepAwake() {
+    if ('wakeLock' in navigator) {
+      try { wakeLock = await navigator.wakeLock.request('screen'); }
+      catch(e) {}
+    }
+  }
+
+  function releaseAwake() {
+    if (wakeLock) { wakeLock.release().catch(()=>{}); wakeLock=null; }
+  }
+
+  function flash() {
+    document.body.classList.add('total');
+    setTimeout(() => document.body.classList.remove('total'), 120);
+  }
+
+  function setInputsDisabled(disabled) {
+    $('target').disabled = disabled;
+    $('duration').disabled = disabled;
+  }
+
+  // ---------- main tick ----------
+  function tick() {
+    if (!running) return;
+    const now = Date.now();
+    const t = targetMs();
+    const diff = t - now;
+    const secTo = Math.ceil(diff / 1000);
+
+    if (diff > 0) {
+      $('count').textContent = fmt(diff);
+      $('status').textContent = secTo <= 10 ? '⚠️ PREPÁRATE' : 'Cuenta atrás';
+      $('event').textContent = secTo <= 10 ? `${secTo} s` : `Inicio de totalidad: ${hhmmss(new Date(t))}`;
+
+      // One signal per displayed second, without accumulating setInterval drift.
+      if (secTo !== lastSecond) {
+        lastSecond = secTo;
+        if (secTo <= 10) beep(1000, .07, .075);
+        else beep(650, .045, .045);
+
+        if (secTo === 60) { speak('60 segundos'); notify('🌑 Eclipse en 60 s', 'Prepárate: la totalidad empieza en un minuto.'); }
+        if (secTo === 30) speak('30 segundos');
+        if (secTo === 10) speak('10 segundos');
+        if (secTo === 5) speak('5');
+      }
+    } else {
+      if (!totalStart) {
+        totalStart = t;
+        activeDurationMs = getDurationSeconds() * 1000;
+        lastSecond = null;
+        $('status').textContent = '🌑 TOTALIDAD';
+        $('event').textContent = 'Mira el eclipse. Filtro solar NO durante la totalidad.';
+        speak('Totalidad');
+        notify('🌑 TOTALIDAD', 'Puedes quitarte el filtro solar ahora, si estás dentro de la franja de totalidad.');
+        flash();
+      }
+
+      const elapsed = now - totalStart;
+      const remaining = activeDurationMs - elapsed;
+      $('count').textContent = remaining > 0 ? fmt(remaining) : '00:00';
+
+      if (remaining > 0) {
+        const secLeft = Math.ceil(remaining / 1000);
+        if (secLeft !== lastSecond) {
+          lastSecond = secLeft;
+          beep(820, .055, .065);
+          if (secLeft === 60) speak('60 segundos restantes');
+          if (secLeft === 30) speak('30 segundos restantes');
+          if (secLeft === 10) { speak('10 segundos restantes'); notify('⭐ 10 s para el fin', 'Prepárate para volver a ponerte el filtro solar.'); }
+          if (secLeft === 5) speak('5');
+        }
+      } else {
+        $('status').textContent = '☀️ FIN DE TOTALIDAD';
+        $('event').textContent = '¡Vuelve a colocar el filtro solar inmediatamente!';
+        speak('Fin de totalidad. Filtro solar.');
+        notify('☀️ FIN DE TOTALIDAD', '¡Vuelve a colocar el filtro solar inmediatamente!');
+        beep(1400,.12,.1); beep(1100,.12,.1);
+        running = false;
+        $('start').disabled = false; $('stop').disabled = true;
+        setInputsDisabled(false);
+        releaseAwake();
+        return;
+      }
+    }
+
+    // Re-schedule against wall-clock time to avoid cumulative drift.
+    timer = setTimeout(tick, Math.max(10, 1000 - (Date.now() % 1000) + 5));
+  }
+
+  $('start').onclick = async () => {
+    initAudio();
+    await keepAwake();
+    running = true; totalStart = null; lastSecond = null;
+    activeDurationMs = getDurationSeconds() * 1000;
+    setInputsDisabled(true);
+    $('start').disabled = true; $('stop').disabled = false;
+    $('status').textContent = 'Sincronizado con el reloj del teléfono';
+    tick();
+  };
+
+  $('stop').onclick = () => {
+    running = false; clearTimeout(timer); timer=null;
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    $('start').disabled = false; $('stop').disabled = true;
+    setInputsDisabled(false);
+    $('status').textContent = 'Detenido';
+    releaseAwake();
+  };
+
+  $('test').onclick = async () => {
+    initAudio(); await keepAwake();
+    let n = 10;
+    $('status').textContent = 'Prueba: 10 segundos';
+    $('count').textContent = '00:10';
+    function t() {
+      if (n <= 0) { speak('Totalidad'); beep(1400,.15,.1); return; }
+      $('count').textContent = '00:' + String(n).padStart(2,'0');
+      beep(n <= 3 ? 1100 : 700, .07, .07);
+      if (n <= 3) speak(String(n));
+      n--; setTimeout(t, 1000);
+    }
+    t();
+  };
+
+  $('wake').onclick = keepAwake;
+
+  // ---------- init ----------
+  updateHeaderAndLinks();
+  renderGrid();
+})();
+</script>
+</body>
+                                                                          </html>
